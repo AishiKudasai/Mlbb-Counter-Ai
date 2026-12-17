@@ -90,6 +90,7 @@ class OverlayService : Service() {
         val current = if (now - libraryLoaded > 5000) Library(this).also { libraryLoaded = now; cached = it }
         else cached ?: library
         Draft.latest = Draft.scan(screen, current)
+        overlay.draft(Draft.latest.summary())
     }
 
     private var cached: Library? = null

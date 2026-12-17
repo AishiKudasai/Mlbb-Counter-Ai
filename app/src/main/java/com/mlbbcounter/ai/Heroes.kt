@@ -10,6 +10,7 @@ data class Hero(@PrimaryKey val name: String, val classes: String, val lanes: St
 @Dao
 interface HeroDao {
     @Query("SELECT * FROM heroes ORDER BY name") fun all(): List<Hero>
+    @Query("DELETE FROM heroes") fun clear()
     @Insert(onConflict = OnConflictStrategy.REPLACE) fun insert(heroes: List<Hero>)
 }
 
@@ -20,20 +21,24 @@ abstract class GameDb : RoomDatabase() {
 
 object HeroStore {
     private var db: GameDb? = null
+    private var seeded = false
 
-    /** Call off the main thread. Seeds the bundled sample once per app process (Stage 10 replaces this). */
+    @Synchronized fun invalidate() { seeded = false }
+
+    /** Call off the main thread. Refills the cache from the active data after start-up or an update. */
     @Synchronized
     fun load(context: Context): List<Hero> {
-        val open = db ?: Room.databaseBuilder(context.applicationContext, GameDb::class.java, "game.db").build()
-            .also { new ->
-                val json = context.assets.open("heroes.json").bufferedReader().use { it.readText() }
-                val array = JSONObject(json).getJSONArray("heroes")
-                new.heroes().insert(List(array.length()) { i ->
-                    val o = array.getJSONObject(i)
-                    Hero(o.getString("name"), o.getString("classes"), o.getString("lanes"), o.getString("damage"))
-                })
-                db = new
+        val open = db ?: Room.databaseBuilder(context.applicationContext, GameDb::class.java, "game.db")
+            .build().also { db = it }
+        if (!seeded) {
+            val array = JSONObject(Data.read(context, "heroes.json")).getJSONArray("heroes")
+            val heroes = List(array.length()) { i ->
+                val o = array.getJSONObject(i)
+                Hero(o.getString("name"), o.getString("classes"), o.getString("lanes"), o.getString("damage"))
             }
+            open.runInTransaction { open.heroes().clear(); open.heroes().insert(heroes) }
+            seeded = true
+        }
         return open.heroes().all()
     }
 }

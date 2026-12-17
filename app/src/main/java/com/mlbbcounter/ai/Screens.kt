@@ -30,7 +30,7 @@ fun Dashboard(onOpen: (Feature) -> Unit) = Scaffold { pad ->
                     ),
                     fontWeight = FontWeight.Black
                 )
-                Text("Current patch: unavailable. Game data has not been synced.",
+                Text("Game data is stored on this phone and may be out of date.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Button(onClick = { onOpen(Feature.SCREEN_READER) }, Modifier.fillMaxWidth()) {
                     Text("Start screen reader")

@@ -2,10 +2,10 @@
 
 ## Build on an Android phone (browser only)
 1. On github.com, create a repository with a README.
-2. Add file > Upload files > choose `mlbb-stage4.zip` > Commit.
+2. Add file > Upload files > choose `mlbb-stage10.zip` > Commit.
 3. Code > Codespaces > Create codespace (use the browser's desktop site).
 4. In its terminal run:
-   `unzip -o mlbb-stage4.zip && rm mlbb-stage4.zip && git add -A && git commit -m "Stage 4" && git push`
+   `unzip -o mlbb-stage10.zip && rm mlbb-stage10.zip && git add -A && git commit -m "Stage 10" && git push`
 5. Open Actions > Build APK. When it is green, download the artifact.
 6. Unzip it, tap `app-debug.apk`, and allow installs from your browser or file manager.
 
@@ -43,11 +43,11 @@ Open the app, tap every card, and check that Back returns to the dashboard.
 - [x] 2 Overlay and screen capture (test on device)
 - [x] 3 Hero recognition, first version (one screen layout, player-labelled portraits)
 - [x] 4 Hero database (sample) and roles
-- [ ] 5 Role selection and draft tracker
-- [ ] 6 Counter engine
-- [ ] 7 Ban engine
-- [ ] 8 Items, emblems, spells
-- [ ] 9 Patch tracker and meta
-- [ ] 10 Cloud updates (planned: Supabase, for relational data, row-level security and file storage)
+- [x] 5 Role selection and draft tracker (pick position is manual)
+- [x] 6 Counter engine (rule-based, unverified traits)
+- [x] 7 Ban engine (role and team modes; meta mode needs data)
+- [x] 8 Items, emblems, spells (rule-based, unverified data)
+- [~] 9 Meta statistics with manual import (patch tracker still to do)
+- [x] 10 Data updates from a local file (no server)
 - [ ] 11 Integration and testing
 - [ ] 12 Release signing, final APK, installation

@@ -9,6 +9,6 @@ enum class Feature(val title: String, val summary: String, val stage: Int) {
     ITEMS("Item builder", "Six slots with reasons", 8),
     EMBLEMS("Emblem builder", "Talents and battle spell", 8),
     META("Patch and meta", "Patch notes and ranked statistics", 9),
-    SYNC("Cloud sync", "Game data updates", 10),
+    SYNC("Data updates", "Import, export and restore", 10),
     SETTINGS("Settings", "Overlay, capture and privacy", 11)
 }

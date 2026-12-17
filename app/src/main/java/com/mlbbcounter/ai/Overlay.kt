@@ -28,6 +28,9 @@ class Overlay(private val context: Context, onToggle: () -> Unit, onClose: () ->
     }
     private val state = text("", 12f)
     private val toggle = button("Stop capture", onToggle)
+    private val prefs = Prefs(context)
+    private val tracker = text("No draft scan yet", 12f)
+    private fun roleLabel() = "Role: ${prefs.role?.title ?: "tap to choose"}"
     private val panel = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         background = box(dp(12).toFloat())
@@ -40,6 +43,14 @@ class Overlay(private val context: Context, onToggle: () -> Unit, onClose: () ->
         panel.addView(header)
         panel.addView(state)
         panel.addView(button("Review scan", onReview))
+        panel.addView(tracker)
+        lateinit var roleButton: Button
+        roleButton = button(roleLabel()) {
+            val roles = Role.entries
+            prefs.role = roles[((prefs.role?.ordinal ?: -1) + 1) % roles.size]
+            roleButton.text = roleLabel()
+        }
+        panel.addView(roleButton)
         panel.addView(toggle)
         panel.addView(button("Change size") { wide = !wide; size() })
         panel.addView(button("Minimize") { expand(false) })
@@ -53,6 +64,12 @@ class Overlay(private val context: Context, onToggle: () -> Unit, onClose: () ->
 
     fun show() { if (!attached) { wm.addView(root, params); attached = true } }
     fun remove() { if (attached) { wm.removeView(root); attached = false } }
+
+    fun draft(s: Summary) {
+        tracker.text = "Enemy revealed: ${s.revealed}/5, hidden: ${s.hidden}\n" +
+            "Enemies: ${s.enemies.joinToString().ifEmpty { "none identified" }}\n" +
+            "Allies: ${s.allies.joinToString().ifEmpty { "none identified" }}"
+    }
 
     fun status(message: String, capturing: Boolean) {
         state.text = message

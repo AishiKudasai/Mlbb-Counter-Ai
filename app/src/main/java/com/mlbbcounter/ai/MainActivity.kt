@@ -29,6 +29,12 @@ class MainActivity : ComponentActivity() {
                     else open = it
                 })
                 else if (feature == Feature.HEROES) HeroScreen(onBack = { open = null })
+                else if (feature == Feature.DRAFT) DraftScreen(onBack = { open = null })
+                else if (feature == Feature.COUNTERS) CounterScreen(onBack = { open = null })
+                else if (feature == Feature.BANS) BanScreen(onBack = { open = null })
+                else if (feature == Feature.ITEMS || feature == Feature.EMBLEMS) BuildScreen(onBack = { open = null })
+                else if (feature == Feature.META) MetaScreen(onBack = { open = null })
+                else if (feature == Feature.SYNC) DataScreen(onBack = { open = null })
                 else PendingScreen(feature, onBack = { open = null })
             }
         }
