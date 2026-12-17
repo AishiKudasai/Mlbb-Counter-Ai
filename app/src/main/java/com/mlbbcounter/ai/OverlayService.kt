@@ -22,12 +22,14 @@ class OverlayService : Service() {
     private val handler = Handler(Looper.getMainLooper())
     private var frames = 0
     private var lastUpdate = 0L
+    private val library by lazy { Library(this) }
+    private var libraryLoaded = 0L
 
     override fun onBind(intent: Intent?) = null
 
     override fun onCreate() {
         super.onCreate()
-        overlay = Overlay(this, onToggle = ::toggle, onClose = ::stopSelf)
+        overlay = Overlay(this, onToggle = ::toggle, onClose = ::stopSelf, onReview = ::review)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -69,9 +71,33 @@ class OverlayService : Service() {
                 if (now - lastUpdate >= 1000) {
                     lastUpdate = now
                     overlay.status("Capturing ${it.width}×${it.height}, $frames frames", true)
+                    // An open panel would cover portraits, so keep the last clean scan.
+                    if (!overlay.expanded && it.width > it.height) scan(it)
                 }
             }
         }, handler)
+    }
+
+    private fun scan(image: android.media.Image) {
+        val plane = image.planes[0]
+        val full = android.graphics.Bitmap.createBitmap(
+            plane.rowStride / plane.pixelStride, image.height, android.graphics.Bitmap.Config.ARGB_8888
+        )
+        full.copyPixelsFromBuffer(plane.buffer)
+        val screen = android.graphics.Bitmap.createBitmap(full, 0, 0, image.width, image.height)
+        // Reload now and then to pick up newly labelled heroes.
+        val now = SystemClock.elapsedRealtime()
+        val current = if (now - libraryLoaded > 5000) Library(this).also { libraryLoaded = now; cached = it }
+        else cached ?: library
+        Draft.latest = Draft.scan(screen, current)
+    }
+
+    private var cached: Library? = null
+
+    private fun review() {
+        Draft.review = Draft.latest
+        startActivity(Intent(this, ReviewActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
     }
 
     private fun resize(w: Int, h: Int) {

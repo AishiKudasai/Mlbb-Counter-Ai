@@ -15,6 +15,8 @@
             android:excludeFromRecents="true" android:taskAffinity=""
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity android:name=".ReviewActivity" android:exported="false" android:taskAffinity=".review"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
         <service android:name=".OverlayService" android:exported="false"
             android:foregroundServiceType="mediaProjection" />
     </application>

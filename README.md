@@ -2,10 +2,10 @@
 
 ## Build on an Android phone (browser only)
 1. On github.com, create a repository with a README.
-2. Add file > Upload files > choose `mlbb-stage2.zip` > Commit.
+2. Add file > Upload files > choose `mlbb-stage3.zip` > Commit.
 3. Code > Codespaces > Create codespace (use the browser's desktop site).
 4. In its terminal run:
-   `unzip -o mlbb-stage2.zip && rm mlbb-stage2.zip && git add -A && git commit -m "Stage 2" && git push`
+   `unzip -o mlbb-stage3.zip && rm mlbb-stage3.zip && git add -A && git commit -m "Stage 3" && git push`
 5. Open Actions > Build APK. When it is green, download the artifact.
 6. Unzip it, tap `app-debug.apk`, and allow installs from your browser or file manager.
 
@@ -24,6 +24,12 @@ Open the app, tap every card, and check that Back returns to the dashboard.
 4. Rotate to landscape: the reported size should swap.
 5. Test Stop capture, Start capture, Change size, Minimize, Close and the notification's Stop.
 
+## Testing Stage 3
+1. Start capture, open a full-lineup draft screen, keep the panel closed for a few seconds.
+2. Open the bubble and tap Review scan. Check that each crop is centred on a portrait.
+3. Name the portraits, scan the same screen again, and check the names return.
+4. If a workflow edit is rejected on push, paste build.yml in the GitHub web editor.
+
 ## Structure
     .github/workflows/build.yml
     settings.gradle.kts, build.gradle.kts, gradle.properties
@@ -35,7 +41,7 @@ Open the app, tap every card, and check that Back returns to the dashboard.
 ## Stages
 - [x] 1 Project, dashboard, cloud build (awaiting first CI run)
 - [x] 2 Overlay and screen capture (test on device)
-- [ ] 3 Hero recognition
+- [x] 3 Hero recognition, first version (one screen layout, player-labelled portraits)
 - [ ] 4 Hero database and roles
 - [ ] 5 Role selection and draft tracker
 - [ ] 6 Counter engine

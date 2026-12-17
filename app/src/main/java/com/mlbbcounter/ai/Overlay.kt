@@ -8,17 +8,18 @@ import android.view.*
 import android.widget.*
 import kotlin.math.abs
 
-class Overlay(private val context: Context, onToggle: () -> Unit, onClose: () -> Unit) {
+class Overlay(private val context: Context, onToggle: () -> Unit, onClose: () -> Unit, onReview: () -> Unit) {
     private val wm = context.getSystemService(WindowManager::class.java)
     private val density = context.resources.displayMetrics.density
     private fun dp(v: Int) = (v * density).toInt()
     private val params = WindowManager.LayoutParams(
         -2, -2, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
         WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT
-    ).apply { gravity = Gravity.TOP or Gravity.START; x = dp(8); y = dp(80) }
+    ).apply { gravity = Gravity.TOP or Gravity.START; x = dp(180); y = dp(80) }
     private var attached = false
     private var wide = false
 
+    val expanded get() = panel.visibility == View.VISIBLE
     private val root = FrameLayout(context)
     private val bubble = text("AI", 16f).apply {
         gravity = Gravity.CENTER
@@ -38,7 +39,7 @@ class Overlay(private val context: Context, onToggle: () -> Unit, onClose: () ->
         val header = text("MLBB Counter AI  ✥", 14f)
         panel.addView(header)
         panel.addView(state)
-        panel.addView(text("Hero recognition arrives in Stage 3.", 12f))
+        panel.addView(button("Review scan", onReview))
         panel.addView(toggle)
         panel.addView(button("Change size") { wide = !wide; size() })
         panel.addView(button("Minimize") { expand(false) })
