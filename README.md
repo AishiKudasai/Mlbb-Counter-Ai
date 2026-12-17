@@ -2,10 +2,10 @@
 
 ## Build on an Android phone (browser only)
 1. On github.com, create a repository with a README.
-2. Add file > Upload files > choose `mlbb-stage3.zip` > Commit.
+2. Add file > Upload files > choose `mlbb-stage4.zip` > Commit.
 3. Code > Codespaces > Create codespace (use the browser's desktop site).
 4. In its terminal run:
-   `unzip -o mlbb-stage3.zip && rm mlbb-stage3.zip && git add -A && git commit -m "Stage 3" && git push`
+   `unzip -o mlbb-stage4.zip && rm mlbb-stage4.zip && git add -A && git commit -m "Stage 4" && git push`
 5. Open Actions > Build APK. When it is green, download the artifact.
 6. Unzip it, tap `app-debug.apk`, and allow installs from your browser or file manager.
 
@@ -42,7 +42,7 @@ Open the app, tap every card, and check that Back returns to the dashboard.
 - [x] 1 Project, dashboard, cloud build (awaiting first CI run)
 - [x] 2 Overlay and screen capture (test on device)
 - [x] 3 Hero recognition, first version (one screen layout, player-labelled portraits)
-- [ ] 4 Hero database and roles
+- [x] 4 Hero database (sample) and roles
 - [ ] 5 Role selection and draft tracker
 - [ ] 6 Counter engine
 - [ ] 7 Ban engine

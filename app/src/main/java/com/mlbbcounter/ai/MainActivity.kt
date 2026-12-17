@@ -28,6 +28,7 @@ class MainActivity : ComponentActivity() {
                         startActivity(Intent(this, CaptureActivity::class.java))
                     else open = it
                 })
+                else if (feature == Feature.HEROES) HeroScreen(onBack = { open = null })
                 else PendingScreen(feature, onBack = { open = null })
             }
         }

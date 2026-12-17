@@ -10,12 +10,19 @@ import android.widget.*
 /** Shows the last scan and lets the player name or correct each portrait. */
 class ReviewActivity : Activity() {
     private lateinit var library: Library
+    private var heroes = emptyList<Hero>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         library = Library(this)
         render()
+        kotlin.concurrent.thread {
+            val loaded = HeroStore.load(this)
+            runOnUiThread { heroes = loaded; render() }
+        }
     }
+
+    private fun hero(name: String?) = heroes.find { it.name.equals(name, ignoreCase = true) }
 
     private fun render() {
         val list = LinearLayout(this).apply {
@@ -32,7 +39,7 @@ class ReviewActivity : Activity() {
         })
         slots.forEach { slot ->
             list.addView(TextView(this).apply {
-                text = slot.text
+                text = slot.text + hero(slot.name)?.let { "\n${it.classes}, usual lane ${it.lanes}" }.orEmpty()
                 textSize = 16f
                 gravity = Gravity.CENTER_VERTICAL
                 compoundDrawablePadding = 24
@@ -51,7 +58,7 @@ class ReviewActivity : Activity() {
             setText(slot.name.orEmpty())
             threshold = 1
             setSingleLine()
-            setAdapter(ArrayAdapter(this@ReviewActivity, android.R.layout.simple_dropdown_item_1line, library.names))
+            setAdapter(ArrayAdapter(this@ReviewActivity, android.R.layout.simple_dropdown_item_1line, (heroes.map { it.name } + library.names).distinct()))
         }
         AlertDialog.Builder(this).setTitle(slot.side.label).setView(input)
             .setPositiveButton("Save") { _, _ ->
