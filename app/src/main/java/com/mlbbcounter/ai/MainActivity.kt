@@ -1,5 +1,6 @@
 package com.mlbbcounter.ai
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -22,7 +23,11 @@ class MainActivity : ComponentActivity() {
                 var open by rememberSaveable { mutableStateOf<Feature?>(null) }
                 BackHandler(enabled = open != null) { open = null }
                 val feature = open
-                if (feature == null) Dashboard(onOpen = { open = it })
+                if (feature == null) Dashboard(onOpen = {
+                    if (it == Feature.SCREEN_READER)
+                        startActivity(Intent(this, CaptureActivity::class.java))
+                    else open = it
+                })
                 else PendingScreen(feature, onBack = { open = null })
             }
         }

@@ -2,10 +2,10 @@
 
 ## Build on an Android phone (browser only)
 1. On github.com, create a repository with a README.
-2. Add file > Upload files > choose `mlbb-stage1.zip` > Commit.
+2. Add file > Upload files > choose `mlbb-stage2.zip` > Commit.
 3. Code > Codespaces > Create codespace (use the browser's desktop site).
 4. In its terminal run:
-   `unzip -o mlbb-stage1.zip && rm mlbb-stage1.zip && git add -A && git commit -m "Stage 1" && git push`
+   `unzip -o mlbb-stage2.zip && rm mlbb-stage2.zip && git add -A && git commit -m "Stage 2" && git push`
 5. Open Actions > Build APK. When it is green, download the artifact.
 6. Unzip it, tap `app-debug.apk`, and allow installs from your browser or file manager.
 
@@ -17,6 +17,13 @@ Each CI build has a new debug signature: uninstall the old app before installing
 ## Testing Stage 1
 Open the app, tap every card, and check that Back returns to the dashboard.
 
+## Testing Stage 2
+1. Tap Start screen reader, allow display over other apps, then tap it again.
+2. Allow capture (choose entire screen if asked).
+3. Drag the AI bubble, open it, and check the frame count rises as the screen changes.
+4. Rotate to landscape: the reported size should swap.
+5. Test Stop capture, Start capture, Change size, Minimize, Close and the notification's Stop.
+
 ## Structure
     .github/workflows/build.yml
     settings.gradle.kts, build.gradle.kts, gradle.properties
@@ -27,7 +34,7 @@ Open the app, tap every card, and check that Back returns to the dashboard.
 
 ## Stages
 - [x] 1 Project, dashboard, cloud build (awaiting first CI run)
-- [ ] 2 Overlay and screen capture
+- [x] 2 Overlay and screen capture (test on device)
 - [ ] 3 Hero recognition
 - [ ] 4 Hero database and roles
 - [ ] 5 Role selection and draft tracker
